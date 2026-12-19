@@ -46,4 +46,4 @@ export const TOOL_NAMES = {
 };
 
 // Aggregator Server Configuration
-export const AG_URL = "https://coolvid.xyz";
+export const AG_URL = "https://racerank.lol";
