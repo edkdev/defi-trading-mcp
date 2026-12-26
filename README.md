@@ -335,6 +335,7 @@ For other MCP clients like Github Copilot(mcp.json), Gemini Cli (settings.json),
 
 ### **Market Intelligence & Analysis**
 
+- `compare_aave_usdc` - Compare native USDC supply APY, available liquidity, total supply and reserve flags on [Ethereum](https://www.bitpont.com/earn/ethereum/aave/usdc/) and [Base](https://www.bitpont.com/earn/base/aave/usdc/). Optional input `{"amount":"25000.50"}` checks the amount locally against each reserve. Only network names go to Bitpont. No key or wallet required for this lookup. Snapshots over five minutes old are unavailable. This is market data, not a balance check or a withdrawal guarantee. [Safe treasury lending](https://www.bitpont.com/treasury/multisig-lending/) is a separate manual workflow.
 - `get_trending_pools` - Identify hot trading opportunities with volume metrics
 - `get_new_pools` - Discover newly launched tokens and liquidity pools
 - `get_pool_ohlcv` - Technical analysis with OHLCV candlestick data

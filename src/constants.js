@@ -1,5 +1,7 @@
 // src/constants.js
 export const TOOL_NAMES = {
+  COMPARE_AAVE_USDC: "compare_aave_usdc",
+
   // Agg API Tools
   GET_SWAP_PRICE: "get_swap_price",
   GET_SWAP_QUOTE: "get_swap_quote",
