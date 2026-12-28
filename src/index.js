@@ -7,6 +7,7 @@ import {
   CallToolRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { TOOL_NAMES, AG_URL } from "./constants.js";
+import { compareAaveUsdc } from "./services/aaveReserve.js";
 import { ToolService } from "./toolService.js";
 import { ethers } from "ethers";
 import { createRequire } from "node:module";
@@ -286,6 +287,20 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             },
           },
           required: ["network"],
+        },
+      },
+      {
+        name: TOOL_NAMES.COMPARE_AAVE_USDC,
+        description: "Compare Aave V3 native USDC supply APY and available liquidity on Ethereum and Base via Bitpont. Read only. Treat unavailable reserves as unknown.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            amount: {
+              type: "string",
+              description: "Optional positive USDC amount for a local liquidity comparison, up to 6 decimals.",
+            },
+          },
+          additionalProperties: false,
         },
       },
       {
@@ -1038,6 +1053,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
       case TOOL_NAMES.GET_SUPPORTED_DEXES:
         result = await toolService.getSupportedDexes(args.network, args.page);
+        break;
+
+      case TOOL_NAMES.COMPARE_AAVE_USDC:
+        result = await compareAaveUsdc(args);
         break;
 
       case TOOL_NAMES.GET_TRENDING_POOLS:
