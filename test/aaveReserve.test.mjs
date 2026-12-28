@@ -50,3 +50,22 @@ test("invalid inputs do not reach the provider", async () => {
   }
   assert.equal(calls, 0);
 });
+
+test("unknown arguments cannot silently change the requested comparison", async () => {
+  let calls = 0;
+  for (const args of [{ ammount: "250" }, { amount: "250", network: "polygon" },
+    { amount: undefined }, "250", null, []]) {
+    await assert.rejects(compareAaveUsdc(args, () => calls++), /amount/i);
+  }
+  assert.equal(calls, 0);
+});
+
+test("only an omitted amount skips the comparison, and exact liquidity is enough", async () => {
+  for (const args of [undefined, {}]) {
+    const { reserves } = await compareAaveUsdc(args, read());
+    assert.equal(reserves[1].status, "observed");
+    assert.equal(Object.hasOwn(reserves[1], "exceedsLiquidity"), false);
+  }
+  const { reserves } = await compareAaveUsdc({ amount: "9007199254.740992" }, read());
+  assert.equal(reserves[1].exceedsLiquidity, false);
+});

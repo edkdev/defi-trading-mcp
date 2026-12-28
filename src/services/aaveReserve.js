@@ -53,11 +53,16 @@ async function snapshot({ network, chain, asset, pool }, amount, request) {
   }
 }
 
-export async function compareAaveUsdc({ amount } = {}, request = fetch) {
+export async function compareAaveUsdc(args = {}, request = fetch) {
+  if (!args || typeof args !== "object" || Array.isArray(args) ||
+      Object.keys(args).some(key => key !== "amount")) {
+    throw new Error("Expected an object with only the optional amount field");
+  }
   let units;
-  if (amount !== undefined) {
+  if (Object.hasOwn(args, "amount")) {
+    const { amount } = args;
     if (typeof amount !== "string" || !/^(0|[1-9]\d{0,70})(\.\d{1,6})?$/.test(amount)) {
-      throw new Error("Use a decimal USDC string with at most six fractional digits");
+      throw new Error("Use a decimal USDC string with at most six fractional digits for amount");
     }
     units = ethers.parseUnits(amount, 6);
     if (units === 0n) throw new Error("Amount must be positive");
